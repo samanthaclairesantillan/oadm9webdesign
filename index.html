@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Log In</title>
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+		}
+
+		body {
+			background: linear-gradient(135deg, #fce8ef 0%, #e8f0ff 100%);
+			min-height: 100vh;
+			padding: 40px 20px;
+		}
+
+		.logo {
+			display: flex;
+			justify-content: center;
+			text-align: center;
+			align-items: center;
+			width: 100%;
+			margin-bottom: 25px;
+		}
+
+		.logo img {
+			width: 56px;
+			height: auto;
+		}
+
+		.container {
+			max-width: 420px;
+			margin: 0 auto;
+			background: #ffffff;
+			padding: 40px 30px;
+			border-radius: 16px;
+			box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+			text-align: center;
+		}
+
+		h1 {
+			font-size: 32px;
+			font-weight: 700;
+			color: #111111;
+			margin-bottom: 8px;
+			line-height: 1.2;
+		}
+
+		.subtext {
+			font-size: 15px;
+			color: #666666;
+			margin-bottom: 24px;
+		}
+
+		.subtext a {
+			color: #0066ff;
+			text-decoration: none;
+			font-weight: 500;
+		}
+
+		.google-btn {
+			width: 100%;
+			padding: 12px 16px;
+			background: white;
+			border: 1px solid #ddd; 
+			border-radius: 6px;
+			font-size: 16px;
+			color: #111111;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			cursor: pointer;
+			margin-bottom: 12px;
+		}
+
+		.google-btn img {
+			width: 20px;
+			height: auto;
+		}
+		
+		.sso-btn {
+			width: 100%;
+			padding: 12px 16px;
+			background: #ffffff;
+			border: 1px solid #d0d0d0;
+			border-radius: 6px;
+			font-size: 16px;
+			color: #111111;
+			cursor: pointer;
+			margin-bottom: 20px;
+		}
+
+		.divider {
+			position: relative;
+			text-align: center;
+			color: #999999;
+			font-size: 14px;
+			margin: 16px 0 24px;
+		}
+
+		.divider::before,
+		.divider::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			width: 43%;
+			height: 1px;
+			background: #e0e0e0;
+		}
+
+		.divider::before { left: 0; }
+		.divider::after { right: 0; }
+
+		input {
+			width: 100%;
+			padding: 12px 14px;
+			margin: 6px 0;
+			border: 1px solid #d0d0d0;
+			border-radius: 6px;
+			font-size: 16px;
+			background: #ffffff;
+		}
+
+		input:focus {
+			outline: none;
+			border-color: #111111;
+			box-shadow: 0 0 0 1px #111111;
+		}
+
+		.input-group {
+			position: relative;
+		}
+
+		.eye-icon {
+			position: absolute;
+			right: 14px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: #888888;
+			cursor: pointer;
+			font-size: 18px;
+		}
+
+		.login-btn {
+			width: 100%;
+			padding: 12px 16px;
+			background: #e2e2e2;
+			color: #999999;
+			border: none;
+			border-radius: 6px;
+			font-size: 16px;
+			margin-top: 8px;
+			cursor: not-allowed;
+			transition: background 0.2s;
+		}
+
+		.login-btn.signup-btn-active {
+			background: #6a4c93;
+			color: #ffffff;
+			cursor: pointer;
+		}
+
+		.forgot-link {
+			display: inline-block;
+			font-size: 14px;
+			color: #0066ff;
+			text-decoration: none;
+			margin-top: 12px;
+		}
+
+		.help-text {
+			font-size: 13px;
+			color: #777777;
+			margin-top: 16px;
+		}
+
+		.terms {
+			font-size: 13px;
+			color: #777777;
+			margin-top: 20px;
+			line-height: 1.5;
+		}
+
+		.terms a {
+			color: #111111;
+			text-decoration: underline;
+		}
+
+		.error-msg {
+			color: #d93025;
+			font-size: 14px;
+			margin-top: 10px;
+			display: none;
+		}
+	</style>
+
+	<script>
+		// ✅ PREDEFINED ACCOUNTS
+		const hardcodedMembers = [
+			{ 
+				fullname: "Samantha Claire P. Santillan", 
+				email: "samanthaclairesantillan@gmail.com", 
+				password: "012806", 
+				page: "Member3aboutme.html" 
+			}
+		];
+
+		// ✅ SAVE PREDEFINED + NEW USERS TO LOCAL STORAGE
+		if (!localStorage.getItem("members")) {
+			localStorage.setItem("members", JSON.stringify(hardcodedMembers));
+		}
+
+		function checkLoginFields() {
+			const email = document.querySelector('input[name="email"]').value.trim();
+			const password = document.querySelector('input[name="password"]').value.trim();
+			const button = document.querySelector('.login-btn');
+			const error = document.querySelector('.error-msg');
+
+			button.classList.toggle('signup-btn-active', email && password);
+			button.disabled = !(email && password);
+			error.style.display = "none";
+		}
+
+		function togglePassword() {
+			const pass = document.querySelector('input[name="password"]');
+			pass.type = pass.type === 'password' ? 'text' : 'password';
+		}
+
+		function goToMemberPage() {
+			const emailInput = document.querySelector('input[name="email"]').value.trim();
+			const passwordInput = document.querySelector('input[name="password"]').value.trim();
+			const error = document.querySelector('.error-msg');
+
+			const allMembers = JSON.parse(localStorage.getItem("members")) || [];
+
+			const validMember = allMembers.find(m => 
+				(m.email.toLowerCase() === emailInput.toLowerCase() || 
+				 m.fullname.toLowerCase() === emailInput.toLowerCase()) 
+				&& m.password === passwordInput
+			);
+
+			if (validMember) {
+				window.location.href = validMember.page;
+			} else {
+				error.textContent = "❎ Wrong email/name or password. Please try again.";
+				error.style.display = "block";
+			}
+			return false;
+		}
+	</script>
+</head>
+<body>
+	<div class="logo">
+		<img src="C:\Users\saman\Desktop\oadm9\oadm9webdesign\oadm9webdesign\clickuplogo.png.jpg" alt="ClickUp-logo">
+	</div>
+
+	<div class="container">
+		<h1>Welcome back!</h1>
+		<p class="subtext">Don't have an account? <a href="signup.html">Sign up</a></p>
+
+		<button class="google-btn">
+			<img src="C:\Users\saman\Desktop\oadm9\oadm9webdesign\oadm9webdesign\googlelogo.ong.jpg" alt="Google">
+			Continue with Google
+		</button>
+
+		<button class="sso-btn">
+			Continue with SSO
+		</button>
+
+		<div class="divider">or</div>
+
+		<form onsubmit="return goToMemberPage();">
+			<input type="text" name="email" placeholder="Work email or Full Name" oninput="checkLoginFields()" required>
+			
+			<div class="input-group">
+				<input type="password" name="password" placeholder="Password" oninput="checkLoginFields()" required>
+				<span class="eye-icon" onclick="togglePassword()">👁</span>
+			</div>
+
+			<div class="error-msg"></div>
+
+			<button type="submit" class="login-btn" disabled>Log In</button>
+		</form>
+
+		<a href="#" class="forgot-link">Forgot Password?</a>
+		<p class="help-text">Need help?</p>
+	</div>
+</body>
+</html>

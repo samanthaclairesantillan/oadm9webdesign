@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<title>Sign Up | Samantha Claire Panaguiton Santillan</title>
+	<link rel="stylesheet" href=style.css>
+	<style>
+		* {
+			margin:0;
+			padding: 0;
+			box-sizing: border-box;
+			font-family: -apple-system,BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+		}
+		body {
+			background: linear-gradient(135deg, #fce8ef 0%, #e8f0ff 100%);
+			min-height: 100vh;
+			padding: 40px 20px;
+		}
+		.logo {
+			text-align: center;
+			margin-bottom: 25px;
+		}
+		.logo img {
+			width: 56px;
+			height: auto;
+			display: inline-block;
+		}
+		.container {
+			max-width: 420px;
+			margin:0 auto;
+			background: #ffffff;
+			padding: 40px 30px;
+			border-radius: 16px;
+			box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+			text-align: center;
+		}
+		h1 {
+			font-size: 32px;
+			font-weight: 700;
+			color: #111111;
+			margin-bottom: 8px;
+			line-height: 1.2;
+		}
+		.subtext {
+			font-size: 15px;
+			color: #666666;
+			margin-bottom: 24px;
+		}
+		.subtext a {
+			color: #0066ff;
+			text-decoration: none;
+			font-weight: 500;
+		}
+		.google-btn {
+			width:100%;
+			padding: 12px 16px;
+			background: #ffffff;
+			broder: 1px solid #d0d0d0;
+			border-radius: 6px;
+			font-size: 16px;
+			color: #111111;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 10px;
+			cursor: pointer;
+			margin-bottom: 20px;
+		}
+		.google-btn img {
+			width: 18px;
+			height: 18px;
+		}
+		.divider {
+			position: relative;
+			text-align: center;
+			color: #999999;
+			font-size: 14px;
+			margin: 16px 0 24px;
+		}
+		.divider::before, .divider::after {
+			content: "";
+			position: absolute;
+			top: 50%;
+			width: 43%;
+			height: 1px;
+			background: #e0e0e0;
+		}
+		.divider::before { left: 0; }
+		.divider::after { right: 0; }
+		input {
+			width: 100%;
+			padding: 12px 14px;
+			margin: 6px 0;
+			border: 1px solid #d0d0d0;
+			border-radius: 6px;
+			font-size: 16px;
+			background: #ffffff;
+		}
+		input:focus {
+			outline: none;
+			border-color: #111111;
+			box-shadow: 0 0 0 1px #111111;
+		}
+		.input-group {
+			position: relative;
+		}
+		.eye-icon {
+			position: absolute;
+			right: 14px;
+			top: 50%;
+			transform: translateY(-50%);
+			color: #888888;
+			cursor: pointer;
+			font-size: 18px;
+		}
+		.signup-btn {
+			width: 100%;
+			padding: 12px 16px;
+			background: #e2e2e2;
+			color: #999999;
+			border: none;
+			border-radius: 6px;
+			font-size: 16px;
+			margin-top: 8px;
+			cursor: not-allowed;
+			transition: background 0.2s;
+		}
+		.signup-btn-active {
+			background: #6a4c93;
+			color: #ffffff;
+			cursor: pointer;
+		}
+		.terms {
+			font-size: 13px;
+			color: #777777;
+			margin-top: 20px;
+			line-height: 1.5;
+		}
+		.terms a {
+			color: #111111;
+			text-decoration: underline;
+		}
+		.error-msg {
+			color: #d93025;
+			font-size: 14px;
+			margin-top: 10px;
+			display: none;
+		}
+	</style>
+
+	<script>
+		// ✅YOUR EMAIL & PASSWORD - EDIT THESE!
+		const CORRECT_EMAIL = "samanthaclairesantillan@gamil.com";
+		const CORRECT_PASSWWORD = "samsantillan0128";
+
+		function checkFields() {
+			const fullname = document.querySelector('input[name="fullname"]').value.trim();
+			const email = document.querySelector('input[name="email"]').value.trim();
+			const password = document.querySelector('input[name="password"]').value.trim();
+			const btn = document.querySelector('.signup-btn');
+			const error = document.querySelector('.error-msg');
+
+			btn.classList.toggle('active', fullname && email && password);
+			btn.disabled = !(fullname && email && password);
+			error.style.display = "none"
+		}
+
+		function togglePassword() {
+			const pass = document.querySelector('input[name="password"]');
+			pass.type = pass.type === 'password' ? 'text' : 'password';
+		}
+
+		function goToMemberPage() {
+			const email = document.querySelector('input[name="email"]').value.trim();
+			const password = document.quertSelector('input[name="password"]').value.trim();
+			const error = document.querySelector('.error-msg');
+
+			if (email === CORRECT_EMAIL && password === CORRECT_PASSWORD) {
+				window.location.href = "Santillan.html"; // ✅ GO TO YOUR PAGE
+			} else {
+				error.textContent = "❎ Wrong email or password. Use your own credentials.";
+				error.style.display = "block";
+			}
+			return false;
+		}
+	</script>
+</head>
+<body>
+	<div class="logo">
+		<img src="C:\Users\saman\Downloads\59e74bcf-7d8d-4f4b-9b36-a84147a65d4b.jpg" alt="CluckUp Logo">
+	</div>
+	<div class="container">
+		<h1>Seconds to sign up!</h1>
+		<p class="subtext">Already have an account? <a href="login.html">Sign in</a></p>
+		<button class="google-btn">
+			<img src="C:\Users\saman\Downloads\6eccc5e9-aa5e-447a-8238-cb955f4b8fe9.jpg" alt="Google">
+			Continue with Google
+		</button>
+		<div class="divider">or</div>
+		<form onsubmit="returngoToMemberPage();">
+			<input type="text" name="fullname" placeholder="Full name" oninput="checkFields()" required>
+			<input type="email" name="email" placeholder="Workemail" oninput="checkFields()" required>
+			<div class="input-group">
+				<input type="password" name="password" placeholder="Password" oninput="checkFields()" required>
+				<span class="eye-icon" onclick="togglePassword()">👁</span>
+			</div>
+			<div class="error-msg"></div>
+			<button type="submit" class="signup-btn" disabled>Sign up with Email</button>
+		</form>
+		<p class="terms">
+			By continuing, you agree to our <a href="#">Terms of Services</a> and <a href="#">Privacy Policy</a>. Need help?
+		</p>
+	</div>
+</body>
+</html>
